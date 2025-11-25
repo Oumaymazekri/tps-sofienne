@@ -1,0 +1,17 @@
+- name: Copier le projet tps-sofienne
+  copy:
+    src: /home/oumayma/tps-sofienne/
+    dest: /opt/tps-sofienne/
+    owner: vagrant
+    mode: '0755'
+
+- name: Vérifier que docker-compose.yml existe
+  stat:
+    path: /opt/tps-sofienne/docker-compose.yml
+  register: compose_file
+
+- name: Lancer la stack Docker
+  shell: docker-compose up -d
+  args:
+    chdir: /opt/tps-sofienne
+  when: compose_file.stat.exists
